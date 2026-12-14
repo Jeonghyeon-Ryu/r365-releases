@@ -1,2 +1,8 @@
-# r365-releases
-R-365 Viewer installers and signed update manifests (no source code)
+# R-365 Viewer 릴리스
+
+R-365(Word·Excel·PowerPoint·한글 문서 보기 프로그램)의 **설치본과 앱 자동 업데이트용 파일만** 올리는 저장소입니다. 소스 코드는 없습니다.
+
+- **설치**: [Releases](../../releases/latest)에서 최신 `R365Setup-<버전>.exe`를 받아 실행합니다(현재 사용자 전용, 관리자 권한 불필요).
+- **업데이트**: R-365 창 왼쪽 아래의 버전 표시를 누르면 최신 릴리스를 확인하고 자동으로 업데이트합니다.
+- `r365-update.json` / `r365-update.json.sig`: 앱이 확인하는 업데이트 정보와 그 서명(ECDSA P-256). 앱은 서명이 맞고 설치본의 SHA-256이 같을 때만 설치합니다.
+- 설치본에는 코드 서명이 없어 SmartScreen 경고가 뜰 수 있습니다(추가 정보 > 실행). 파일은 `SHA256SUMS.txt`로 확인할 수 있습니다.
