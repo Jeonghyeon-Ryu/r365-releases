@@ -1,0 +1,218 @@
+/* R-365 site. One accent (the app icon's indigo), cool neutrals, light and dark by prefers-color-scheme.
+   Radius rule: interactive elements 10px, containers and images 16px. */
+:root {
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --tint: #eceefa;
+  --text: #141620;
+  --muted: #565b6b;
+  --line: #e1e3ec;
+  --accent: #4a50cf;
+  --accent-strong: #3a40b8;
+  --on-accent: #ffffff;
+  --shadow: 0 24px 60px -24px rgb(58 64 184 / 0.35), 0 2px 8px rgb(20 22 32 / 0.06);
+  --r-ui: 10px;
+  --r-box: 16px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1016;
+    --surface: #161922;
+    --tint: #141729;
+    --text: #eceef6;
+    --muted: #a3a8b9;
+    --line: #262a37;
+    --accent: #8d93ff;
+    --accent-strong: #a5aaff;
+    --on-accent: #10122a;
+    --shadow: 0 24px 60px -24px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.3);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.9em; background: var(--tint); padding: 0.1em 0.4em; border-radius: 6px; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; line-height: 1.2; }
+h2 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.6rem); font-weight: 750; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0; }
+
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+@media (max-width: 767px) { .wrap { width: calc(100% - 32px); } }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 48px; padding: 0 22px; border-radius: var(--r-ui);
+  font-weight: 650; font-size: 1rem; text-decoration: none; white-space: nowrap;
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.btn:active { transform: translateY(1px) scale(0.98); }
+.btn:focus-visible, .nav-links a:focus-visible, .text-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-strong); }
+.btn-ghost { border: 1.5px solid var(--line); color: var(--text); background: var(--surface); }
+.btn-ghost:hover { border-color: var(--accent); }
+.btn-sm { height: 40px; padding: 0 16px; font-size: 0.95rem; }
+
+/* Navigation */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-row { height: 64px; display: flex; align-items: center; gap: 32px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; text-decoration: none; letter-spacing: -0.01em; }
+.nav-links { display: flex; gap: 28px; margin-left: auto; }
+.nav-links a { text-decoration: none; color: var(--muted); font-weight: 550; font-size: 0.98rem; }
+.nav-links a:hover { color: var(--text); }
+@media (max-width: 720px) { .nav-links { display: none; } .nav-row .btn { margin-left: auto; } }
+
+/* Hero */
+.hero { padding: 72px 0 88px; }
+.hero-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(2.3rem, 1.4rem + 3.2vw, 3.6rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.15; }
+.lead { margin-top: 20px; font-size: 1.15rem; color: var(--muted); max-width: 34ch; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero-shot { margin: 0; }
+.hero-shot img { border-radius: var(--r-box); border: 1px solid var(--line); box-shadow: var(--shadow); }
+@media (max-width: 960px) {
+  .hero { padding: 40px 0 56px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+}
+
+/* Sections */
+.section { padding: 96px 0; }
+.section-tint { background: var(--tint); }
+@media (max-width: 767px) { .section { padding: 64px 0; } }
+
+/* Formats bento: 4 cells. Hangul tall on the left, Excel and Word on the right, PowerPoint across the bottom. */
+.bento {
+  margin-top: 40px;
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-areas:
+    "hwp hwp hwp hwp hwp xls xls xls xls xls xls xls"
+    "hwp hwp hwp hwp hwp doc doc doc doc doc doc doc"
+    "ppt ppt ppt ppt ppt ppt ppt ppt ppt ppt ppt ppt";
+}
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-box); padding: 28px; overflow: hidden; }
+.tile h3 { margin-top: 14px; }
+.tile .exts { font-weight: 650; color: var(--accent); margin-top: 4px; font-size: 0.95rem; }
+.tile p:not(.exts) { color: var(--muted); margin-top: 10px; }
+.tile-icon { width: 56px; height: 56px; }
+.tile-hwp {
+  grid-area: hwp;
+  display: flex; flex-direction: column;
+  padding-bottom: 0;
+  background:
+    radial-gradient(120% 60% at 85% 0%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 60%),
+    var(--surface);
+}
+.tile-hwp .tile-icon { width: 72px; height: 72px; }
+.tile-hwp h3 { font-size: 1.6rem; }
+/* The page crop sits at the bottom edge of the tile, like a sheet coming out of it. */
+.tile-hwp p:last-of-type { margin-bottom: 28px; }
+.tile-hwp .paper {
+  margin-top: auto;
+  width: 100%; aspect-ratio: 796 / 470; object-fit: cover; object-position: center top;
+  border-radius: 12px 12px 0 0;
+  filter: drop-shadow(0 -6px 24px rgb(20 22 32 / 0.12));
+}
+.tile-shot { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: center; }
+.tile-shot .shot { border-radius: 12px; border: 1px solid var(--line); aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; width: 100%; }
+.tile-xlsx { grid-area: xls; }
+.tile-docx { grid-area: doc; }
+.tile-pptx { grid-area: ppt; grid-template-columns: 4fr 8fr; }
+.tile-pptx .shot { aspect-ratio: 1100 / 640; }
+@media (max-width: 960px) {
+  .bento { grid-template-columns: 1fr; grid-template-areas: "hwp" "xls" "doc" "ppt"; }
+  .tile-hwp { min-height: 300px; }
+  .tile-shot, .tile-pptx { grid-template-columns: 1fr; }
+}
+
+/* Features: heading column on the left, a two-column list on the right */
+.features { display: grid; grid-template-columns: 4fr 8fr; gap: 64px; align-items: start; }
+.features-head { position: sticky; top: 112px; }
+.features-head p { color: var(--muted); margin-top: 16px; max-width: 30ch; }
+.feature-list { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 48px; }
+.feature { border-top: 2px solid var(--line); padding-top: 20px; }
+.feature dt { font-weight: 700; font-size: 1.15rem; }
+.feature dd { margin: 8px 0 0; color: var(--muted); }
+@media (max-width: 960px) {
+  .features { grid-template-columns: 1fr; gap: 36px; }
+  .features-head { position: static; }
+  .feature-list { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* Update band */
+.update-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+/* The real bottom-left corner of the R-365 window (status bar with the version label). */
+.update-shot { margin: 0; }
+.update-shot img {
+  width: 100%; max-width: 460px;
+  border-radius: var(--r-box); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.update-copy p { color: var(--muted); margin-top: 16px; max-width: 46ch; }
+@media (max-width: 960px) { .update-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Install steps */
+.steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: step; }
+.step { position: relative; padding-top: 28px; }
+.step::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; top: -6px; left: 0;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 750; font-size: 0.85rem;
+  background: var(--accent); color: var(--on-accent);
+}
+.step::after { content: ""; position: absolute; top: 8px; left: 40px; right: -16px; height: 2px; background: var(--line); }
+.step:last-child::after { display: none; }
+.step h3 { margin-top: 10px; }
+.step p { color: var(--muted); margin-top: 8px; }
+.note { margin-top: 36px; color: var(--muted); font-size: 0.95rem; max-width: 72ch; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; gap: 28px; } .step::after { display: none; } }
+
+/* Download */
+.download { padding-top: 24px; }
+.download-card {
+  border-radius: var(--r-box); padding: 48px;
+  background:
+    radial-gradient(90% 140% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%),
+    var(--surface);
+  border: 1px solid var(--line);
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 32px;
+}
+.download-card .cta-row { margin-top: 0; }
+.release-line { color: var(--muted); margin-top: 10px; }
+.text-link { grid-column: 1 / -1; color: var(--accent); font-weight: 600; text-decoration: none; margin-top: 8px; }
+.text-link:hover { text-decoration: underline; }
+@media (max-width: 860px) { .download-card { grid-template-columns: 1fr; padding: 32px 24px; } }
+
+/* Footer */
+.footer { border-top: 1px solid var(--line); padding: 40px 0 56px; margin-top: 72px; }
+.footer-grid { display: grid; gap: 10px; color: var(--muted); font-size: 0.9rem; }
+.brand-foot { color: var(--text); font-size: 1rem; margin-bottom: 6px; }
+
+/* Reveal on scroll (IntersectionObserver in site.js); off when motion is reduced or scripts are off */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
